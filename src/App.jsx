@@ -11,15 +11,25 @@ import MenuCategories from "./MenuCategories";
 const categories = ['all', ...new Set(menu.map((item) => item.category))];
 
 function App() {
-  const [menutItems, setMenuItems] = useState(menu)
+  const [menuItems, setMenuItems] = useState(menu)
   const [menuCategories, setMenuCategories] = useState(categories)
+
+  const filterCategories = (category) => {
+    if (category === 'all') {
+      setMenuItems(menu);
+      return;
+    }
+
+  const newMenuItems = menu.filter((item) => item.category === category);
+  setMenuItems(newMenuItems);
+}
 
   return (
     <main>
       <section className="menu">
         <Title text='our menu' />
-        <MenuCategories categories={menuCategories} />
-        <Menu items={menutItems} />
+        <MenuCategories categories={menuCategories} filterCategories={filterCategories} />
+        <Menu items={menuItems} />
       </section>
     </main>
   )

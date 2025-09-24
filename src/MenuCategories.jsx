@@ -1,4 +1,4 @@
-const MenuCategories = ({ categories }) => {
+const MenuCategories = ({ categories, filterCategories }) => {
     return (
         <div className='btn-container'>
             {categories.map((category) => {
@@ -7,7 +7,7 @@ const MenuCategories = ({ categories }) => {
                         type='button'
                         className='btn'
                         key={category}
-                        onClick={() => filterItems(category)}
+                        onClick={() => filterCategories(category)}
                     >
                         {category}
                     </button>
